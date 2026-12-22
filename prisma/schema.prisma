@@ -1,0 +1,277 @@
+// SKILLNEXUS AI — production database design (PostgreSQL).
+// The MVP runs without a database (local demo mode). This schema is the
+// target design for Supabase Postgres / RDS. See docs/DATABASE_SCHEMA.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Level {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  INDUSTRY_READY
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model User {
+  id        String       @id @default(cuid())
+  email     String       @unique
+  name      String
+  authId    String?      @unique // Supabase Auth / Cognito subject
+  createdAt DateTime     @default(now())
+  profile   UserProfile?
+  progress  UserProgress[]
+  sessions  StudySession[]
+  goals     LearningGoal[]
+  bookmarks Bookmark[]
+  notes     Note[]
+  attempts  AssessmentAttempt[]
+  projects  Project[]
+  chats     ChatSession[]
+  achievements UserAchievement[]
+}
+
+model UserProfile {
+  id           String      @id @default(cuid())
+  userId       String      @unique
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerPathId String?
+  careerPath   CareerPath? @relation(fields: [careerPathId], references: [id])
+  dailyMinutes Int         @default(60)
+  weeklyTopics Int         @default(5)
+  updatedAt    DateTime    @updatedAt
+}
+
+model CareerPath {
+  id          String       @id
+  name        String
+  tagline     String
+  description String
+  modules     PathModule[]
+  profiles    UserProfile[]
+}
+
+model Module {
+  id       String       @id @default(cuid())
+  title    String
+  level    Level
+  paths    PathModule[]
+  chapters Chapter[]
+}
+
+model PathModule {
+  careerPathId String
+  moduleId     String
+  order        Int
+  careerPath   CareerPath @relation(fields: [careerPathId], references: [id])
+  module       Module     @relation(fields: [moduleId], references: [id])
+
+  @@id([careerPathId, moduleId])
+  @@index([careerPathId, order])
+}
+
+model Chapter {
+  id       String  @id @default(cuid())
+  moduleId String
+  module   Module  @relation(fields: [moduleId], references: [id])
+  title    String
+  order    Int
+  topics   Topic[]
+
+  @@index([moduleId, order])
+}
+
+model Topic {
+  id               String     @id @default(cuid())
+  chapterId        String
+  chapter          Chapter    @relation(fields: [chapterId], references: [id])
+  name             String
+  summary          String
+  objectives       String[]
+  estimatedMinutes Int
+  difficulty       String
+  prerequisites    String[]
+  exercise         String
+  resources        Json
+  assessment       String
+  miniProject      String?
+  order            Int
+  subtopics        Subtopic[]
+  bookmarks        Bookmark[]
+  notes            Note[]
+  attempts         AssessmentAttempt[]
+
+  @@index([chapterId, order])
+}
+
+model Subtopic {
+  id       String         @id @default(cuid())
+  topicId  String
+  topic    Topic          @relation(fields: [topicId], references: [id])
+  name     String
+  order    Int
+  progress UserProgress[]
+
+  @@index([topicId, order])
+}
+
+model UserProgress {
+  id          String         @id @default(cuid())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subtopicId  String
+  subtopic    Subtopic       @relation(fields: [subtopicId], references: [id])
+  status      ProgressStatus @default(NOT_STARTED)
+  targetDate  DateTime?
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([userId, subtopicId])
+  @@index([userId, status])
+  @@index([userId, updatedAt])
+}
+
+model StudySession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId   String?
+  minutes   Int
+  date      DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model LearningGoal {
+  id           String @id @default(cuid())
+  userId       String
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyMinutes Int    @default(60)
+  weeklyTopics Int    @default(5)
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  difficult Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, topicId])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topicId   String
+  topic     Topic    @relation(fields: [topicId], references: [id])
+  body      String
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, topicId])
+}
+
+model Quiz {
+  id        String     @id @default(cuid())
+  title     String
+  topicId   String?
+  questions Question[]
+  attempts  AssessmentAttempt[]
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  quizId      String
+  quiz        Quiz     @relation(fields: [quizId], references: [id])
+  prompt      String
+  options     String[]
+  answerIndex Int
+  explanation String
+  tag         String
+}
+
+model AssessmentAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizId    String?
+  quiz      Quiz?    @relation(fields: [quizId], references: [id])
+  topicId   String?
+  topic     Topic?   @relation(fields: [topicId], references: [id])
+  label     String
+  score     Int
+  total     Int
+  weakTags  String[]
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Project {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  description    String
+  technologies   String
+  githubUrl      String?
+  liveUrl        String?
+  skills         String?
+  completionDate DateTime? @db.Date
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?
+  createdAt DateTime      @default(now())
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String
+  body      String
+  mode      String?
+  createdAt DateTime    @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+model Achievement {
+  id    String            @id @default(cuid())
+  key   String            @unique
+  title String
+  users UserAchievement[]
+}
+
+model UserAchievement {
+  userId        String
+  achievementId String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  earnedAt      DateTime    @default(now())
+
+  @@id([userId, achievementId])
+}
