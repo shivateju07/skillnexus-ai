@@ -120,7 +120,7 @@ const AI_ENGINEER: RawPath = {
   id: "ai-engineer", name: "AI Engineer",
   tagline: "From Python basics to production LLM systems",
   description: "The complete route to building, evaluating and deploying modern AI applications: foundations, ML/DL, NLP, generative AI, RAG, agents and MLOps.",
-  accent: "#8b5cf6",
+  accent: "#14A3B0",
   modules: [
     { title: "Computer Science Fundamentals", level: "Beginner", topics: [
       t("How computers work", ["Computer architecture", "Operating systems", "Networking fundamentals"]),
@@ -195,7 +195,7 @@ const DATA_ANALYST: RawPath = {
   id: "data-analyst", name: "Data Analyst",
   tagline: "Excel, SQL, Python and BI dashboards that drive decisions",
   description: "Learn to clean, query, analyse and present data with Excel, SQL, Python, Power BI and Tableau — then prove it with portfolio projects.",
-  accent: "#22d3ee",
+  accent: "#D1D5DB",
   modules: [
     { title: "Excel Foundations", level: "Beginner", topics: topics("Excel fundamentals", "Advanced Excel", "Data cleaning") },
     { title: "SQL for Analysts", level: "Beginner", topics: topics("SQL fundamentals", "Advanced SQL", "Joins and subqueries", "Window functions") },
@@ -211,7 +211,7 @@ const SOFTWARE_ENGINEER: RawPath = {
   id: "software-engineer", name: "Software Engineer",
   tagline: "Full-stack engineering, DSA and system design",
   description: "Programming, web development, backend systems, databases, testing, DevOps and interview preparation for software engineering roles.",
-  accent: "#34d399",
+  accent: "#9CA3AF",
   modules: [
     { title: "Programming Foundations", level: "Beginner", topics: topics("Programming fundamentals", "Python fundamentals", "Java fundamentals", "OOP") },
     { title: "Data Structures and Algorithms", level: "Beginner", topics: topics("Data structures", "Algorithms", "DSA problem-solving", "Git and GitHub") },
@@ -228,7 +228,7 @@ const PYTHON_DEVELOPER: RawPath = {
   id: "python-developer", name: "Python Developer",
   tagline: "Master Python from syntax to deployed APIs",
   description: "A dedicated Python route: language mastery, databases, FastAPI/Flask/Django, testing, automation and deployment.",
-  accent: "#facc15",
+  accent: "#F9FAFB",
   modules: [
     { title: "Python Basics", level: "Beginner", topics: topics("Python setup", "Python syntax", "Variables and data types", "Operators", "Conditional statements", "Loops", "Functions") },
     { title: "Data Structures in Python", level: "Beginner", topics: topics("Strings", "Lists", "Tuples", "Dictionaries", "Sets", "Comprehensions") },
@@ -245,7 +245,7 @@ const ML_ENGINEER: RawPath = {
   id: "ml-engineer", name: "Machine Learning Engineer",
   tagline: "Models, pipelines and production ML systems",
   description: "Deep ML engineering: mathematics, classical ML, deep learning, NLP/CV, feature stores, MLOps and end-to-end production systems.",
-  accent: "#f472b6",
+  accent: "#9CA3AF",
   modules: [
     { title: "Programming Foundations", level: "Beginner", topics: topics("Python programming", "Advanced Python", "DSA fundamentals") },
     { title: "Mathematics for ML", level: "Beginner", topics: topics("Mathematics", "Linear algebra", "Probability", "Statistics", "Calculus") },

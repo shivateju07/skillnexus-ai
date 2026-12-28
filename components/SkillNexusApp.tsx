@@ -25,7 +25,7 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 function Ring({ pct, label }: { pct: number; label: string }) {
   return (
     <div className="ring" style={{ ["--pct" as string]: pct }} role="img" aria-label={`${label}: ${pct}%`}>
-      <div><div><div className="text-2xl font-extrabold">{pct}%</div><div className="text-[11px] text-slate-400 px-2">{label}</div></div></div>
+      <div><div><div className="text-2xl font-extrabold">{pct}%</div><div className="text-[11px] text-[#D1D5DB] px-2">{label}</div></div></div>
     </div>
   );
 }
@@ -35,9 +35,9 @@ function Bar({ pct }: { pct: number }) {
 function Stat({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string; sub?: string }) {
   return (
     <div className="glass p-4">
-      <div className="flex items-center gap-2 text-slate-400 text-xs font-semibold uppercase tracking-wide">{icon}{label}</div>
+      <div className="flex items-center gap-2 text-[#D1D5DB] text-xs font-semibold uppercase tracking-wide">{icon}{label}</div>
       <div className="text-2xl font-extrabold mt-1">{value}</div>
-      {sub && <div className="text-xs text-slate-400 mt-1">{sub}</div>}
+      {sub && <div className="text-xs text-[#D1D5DB] mt-1">{sub}</div>}
     </div>
   );
 }
@@ -78,12 +78,12 @@ export default function SkillNexusApp() {
 
   const flash = (msg: string) => { setNotice(msg); window.setTimeout(() => setNotice(""), 3500); };
 
-  if (!mounted) return <main className="min-h-screen grid place-items-center"><p className="text-slate-300">Loading SKILLNEXUS AI…</p></main>;
+  if (!mounted) return <main className="min-h-screen grid place-items-center"><p className="text-[#E5E7EB]">Loading SKILLNEXUS AI…</p></main>;
 
   return (
     <div className="min-h-screen">
       {notice && (
-        <div role="status" className="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass px-4 py-2 text-sm font-semibold" style={{ borderColor: "rgba(34,211,238,.5)" }}>
+        <div role="status" className="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass px-4 py-2 text-sm font-semibold" style={{ borderColor: "rgba(20,163,176,.7)" }}>
           {notice}
         </div>
       )}
@@ -154,7 +154,7 @@ export default function SkillNexusApp() {
         <main className="min-h-screen grid place-items-center p-6">
           <div className="glass p-8 max-w-md text-center">
             <h1 className="text-2xl font-extrabold">Please log in first</h1>
-            <p className="text-slate-400 mt-2">Your dashboard is protected. Create a local demo account to continue.</p>
+            <p className="text-[#D1D5DB] mt-2">Your dashboard is protected. Create a local demo account to continue.</p>
             <button className="btn btn-primary mt-5" onClick={() => setView("auth")}>Go to login</button>
           </div>
         </main>
@@ -166,10 +166,10 @@ export default function SkillNexusApp() {
 function Logo() {
   return (
     <span className="inline-flex items-center gap-2 font-extrabold tracking-tight">
-      <span className="grid place-items-center w-9 h-9 rounded-xl" style={{ background: "linear-gradient(135deg,#7c3aed,#0891b2)" }}>
-        <Sparkles size={18} color="#fff" aria-hidden />
+      <span className="grid place-items-center w-9 h-9 rounded-[4px]" style={{ background: "#14A3B0" }}>
+        <Sparkles size={18} color="#111827" aria-hidden />
       </span>
-      SKILL<span className="grad-text">NEXUS</span>&nbsp;AI
+      SKILL<span className="text-[#14A3B0]">NEXUS</span>&nbsp;AI
     </span>
   );
 }
@@ -187,21 +187,22 @@ function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExpl
     <div>
       <header className="max-w-7xl mx-auto flex items-center justify-between px-5 py-5">
         <Logo />
-        <nav className="hidden md:flex gap-6 text-sm font-semibold text-slate-300" aria-label="Landing">
-          <a href="#paths" className="hover:text-white">Career paths</a>
-          <a href="#features" className="hover:text-white">Features</a>
-          <a href="#mentor" className="hover:text-white">AI Mentor</a>
+        <nav className="hidden md:flex gap-6 text-sm font-semibold text-[#E5E7EB]" aria-label="Landing">
+          <a href="#paths" className="hover:text-[#14A3B0]">Career paths</a>
+          <a href="#features" className="hover:text-[#14A3B0]">Features</a>
+          <a href="#mentor" className="hover:text-[#14A3B0]">AI Mentor</a>
         </nav>
         <button className="btn btn-primary btn-sm" onClick={onStart}>{loggedIn ? "Open dashboard" : "Start learning free"}</button>
       </header>
 
-      <section className="max-w-7xl mx-auto px-5 pt-10 pb-16 grid lg:grid-cols-2 gap-10 items-center">
+      <section className="relative max-w-7xl mx-auto px-5 pt-14 pb-20 grid lg:grid-cols-2 gap-12 items-center overflow-hidden">
+        <div className="ghost-word" aria-hidden>NEXUS</div>
         <div className="fade-up">
-          <span className="chip"><Sparkles size={14} /> AI-powered career learning platform</span>
-          <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mt-5">
-            Learn every skill your career needs. <span className="grad-text">Prove it with projects.</span>
+          <span className="eyebrow">01 — AI-powered career learning system</span>
+          <h1 className="text-5xl md:text-7xl font-black leading-[0.98] tracking-tight mt-6 uppercase">
+            Learn every skill your career needs. <span className="accent-word normal-case">Prove it</span> with projects.
           </h1>
-          <p className="text-slate-300 text-lg mt-5 max-w-xl">
+          <p className="text-[#E5E7EB] text-lg mt-5 max-w-xl">
             SKILLNEXUS AI turns overwhelming career goals into a guided system: detailed roadmaps,
             daily plans, an AI mentor, assessments and honest readiness analytics.
           </p>
@@ -209,7 +210,7 @@ function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExpl
             <button className="btn btn-primary" onClick={onStart}><PlayCircle size={18} /> {loggedIn ? "Continue learning" : "Create free account"}</button>
             <a className="btn btn-ghost" href="#paths">Explore career paths</a>
           </div>
-          <p className="text-xs text-slate-500 mt-4">MVP runs free: local demo account in your browser, deployable to Vercel + Supabase at ₹0.</p>
+          <p className="text-xs text-[#9CA3AF] mt-4">MVP runs free: local demo account in your browser, deployable to Vercel + Supabase at ₹0.</p>
         </div>
         <div className="glass p-6 floaty" aria-hidden>
           <div className="flex items-center justify-between">
@@ -217,29 +218,30 @@ function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExpl
           </div>
           {["Python Programming", "Machine Learning", "Generative AI", "RAG Engineering", "AI Agents"].map((m, i) => (
             <div key={m} className="mt-4">
-              <div className="flex justify-between text-sm"><span>{m}</span><span className="text-slate-400">{[100, 72, 45, 18, 0][i]}%</span></div>
+              <div className="flex justify-between text-sm"><span>{m}</span><span className="text-[#D1D5DB]">{[100, 72, 45, 18, 0][i]}%</span></div>
               <div className="mt-1"><Bar pct={[100, 72, 45, 18, 0][i]} /></div>
             </div>
           ))}
           <div className="glass p-4 mt-6 flex gap-3">
-            <Bot className="shrink-0 text-violet-300" />
-            <p className="text-sm text-slate-300"><strong className="text-white">Nexus Mentor:</strong> “You finished embeddings. Next: chunking strategies — want a 45-minute plan and a practice question?”</p>
+            <Bot className="shrink-0 text-[#14A3B0]" />
+            <p className="text-sm text-[#E5E7EB]"><strong className="text-[#FFFFFF]">Nexus Mentor:</strong> “You finished embeddings. Next: chunking strategies — want a 45-minute plan and a practice question?”</p>
           </div>
         </div>
       </section>
 
-      <section id="paths" className="max-w-7xl mx-auto px-5 pb-16">
-        <h2 className="text-3xl font-extrabold">Five career paths, fully mapped</h2>
-        <p className="text-slate-400 mt-2">Every path is organised Beginner → Intermediate → Advanced → Industry-ready.</p>
+      <div className="marquee-strip" aria-hidden><div className="marquee-track">{Array.from({length:2}).map((_,k)=>(<span key={k}>AI ENGINEER <i>✦</i> DATA ANALYST <i>✦</i> SOFTWARE ENGINEER <i>✦</i> PYTHON DEVELOPER <i>✦</i> ML ENGINEER <i>✦</i>&nbsp;</span>))}</div></div>
+      <section id="paths" className="max-w-7xl mx-auto px-5 py-16">
+        <p className="eyebrow">02 — Career paths</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">Five career paths, <span className="accent-word">fully mapped.</span></h2>
+        <p className="text-[#D1D5DB] mt-2">Every path is organised Beginner → Intermediate → Advanced → Industry-ready.</p>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7">
-          {CAREER_PATHS.map((p) => {
+          {CAREER_PATHS.map((p, pi) => {
             const s = pathStats(p);
             return (
-              <article key={p.id} className="glass p-6 flex flex-col">
+              <article key={p.id} className="glass card-hover p-6 flex flex-col"><span className="card-num">{String(pi+1).padStart(2,"0")}</span>
                 <span className="chip self-start" style={{ borderColor: p.accent, color: p.accent }}>{p.tagline}</span>
                 <h3 className="text-xl font-extrabold mt-3">{p.name}</h3>
-                <p className="text-sm text-slate-400 mt-2 flex-1">{p.description}</p>
-                <p className="text-xs text-slate-500 mt-4">{s.modules} modules · {s.topics} topics · {s.subtopics} subtopics · ~{s.hours} hrs</p>
+                <p className="text-sm text-[#D1D5DB] mt-2 flex-1">{p.description}</p>
+                <p className="text-xs text-[#9CA3AF] mt-4">{s.modules} modules · {s.topics} topics · {s.subtopics} subtopics · ~{s.hours} hrs</p>
                 <button className="btn btn-ghost btn-sm mt-4 self-start" onClick={() => onExplore(p.id)}>
                   Explore {p.name} <ChevronRight size={16} />
                 </button>
@@ -249,33 +251,34 @@ function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExpl
         </div>
       </section>
 
-      <section id="features" className="max-w-7xl mx-auto px-5 pb-16">
-        <h2 className="text-3xl font-extrabold">A learning ecosystem, not a course list</h2>
+      <section id="features" className="sand-section"><div className="max-w-7xl mx-auto px-5 py-16">
+        <p className="eyebrow">03 — The system</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">A learning ecosystem, <span className="accent-word">not a course list.</span></h2>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7">
-          {features.map((f) => (
-            <div key={f.title} className="glass p-6">
-              <div className="text-cyan-300">{f.icon}</div>
+          {features.map((f, fi) => (
+            <div key={f.title} className="glass card-hover p-6"><span className="card-num">{String(fi+1).padStart(2,"0")}</span>
+              <div className="text-[#14A3B0]">{f.icon}</div>
               <h3 className="font-bold mt-3">{f.title}</h3>
-              <p className="text-sm text-slate-400 mt-1">{f.text}</p>
+              <p className="text-sm text-[#D1D5DB] mt-1">{f.text}</p>
             </div>
           ))}
+        </div>
         </div>
       </section>
 
       <section id="mentor" className="max-w-7xl mx-auto px-5 pb-16 grid lg:grid-cols-2 gap-8 items-center">
         <div>
-          <h2 className="text-3xl font-extrabold">Meet <span className="grad-text">Nexus Mentor</span></h2>
-          <p className="text-slate-300 mt-3">
+          <p className="eyebrow">04 — AI Mentor</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">Meet <span className="accent-word">Nexus Mentor.</span></h2>
+          <p className="text-[#E5E7EB] mt-3">
             It knows your selected career, current topic, completed work and weak areas. Ask for explanations,
             code examples, hints, quizzes, debugging help, project ideas or a daily plan.
           </p>
           <button className="btn btn-primary mt-6" onClick={onStart}><Bot size={18} /> Try the mentor</button>
         </div>
         <div className="glass p-6 space-y-3" aria-label="Sample mentor conversation">
-          <p className="text-sm"><span className="chip">Student</span> <span className="text-slate-300">I don’t understand Python decorators.</span></p>
-          <p className="text-sm text-slate-300"><span className="chip" style={{ color: "#c4b5fd" }}>Nexus Mentor</span> A decorator wraps a function to add behaviour without changing its code:</p>
+          <p className="text-sm"><span className="chip">Student</span> <span className="text-[#E5E7EB]">I don’t understand Python decorators.</span></p>
+          <p className="text-sm text-[#E5E7EB]"><span className="chip" style={{ color: "#14A3B0", borderColor: "rgba(20,163,176,.55)" }}>Nexus Mentor</span> A decorator wraps a function to add behaviour without changing its code:</p>
           <pre className="codeblock">{`def log(fn):\n    def wrapper(*args, **kwargs):\n        print("calling", fn.__name__)\n        return fn(*args, **kwargs)\n    return wrapper\n\n@log\ndef greet(name):\n    return f"Hello {name}"`}</pre>
-          <p className="text-sm text-slate-400">Practice: write a decorator that times a function. Want a hint first?</p>
+          <p className="text-sm text-[#D1D5DB]">Practice: write a decorator that times a function. Want a hint first?</p>
         </div>
       </section>
 
@@ -288,21 +291,21 @@ function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExpl
             ["Sample learner, Python Developer path", "Projects plus the mentor’s daily plans kept me consistent for weeks."],
           ].map(([who, quote]) => (
             <figure key={who} className="glass p-6">
-              <blockquote className="text-slate-300 text-sm">“{quote}”</blockquote>
-              <figcaption className="text-xs text-slate-500 mt-3">{who}</figcaption>
+              <blockquote className="text-[#E5E7EB] text-sm">“{quote}”</blockquote>
+              <figcaption className="text-xs text-[#9CA3AF] mt-3">{who}</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
       <section className="max-w-5xl mx-auto px-5 pb-20 text-center">
-        <div className="glass p-10">
-          <h2 className="text-3xl font-extrabold">Your roadmap is waiting.</h2>
-          <p className="text-slate-400 mt-2">Pick a career, follow the system, build proof of skill.</p>
+        <div className="sand-panel p-10">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight">Your roadmap is <span className="accent-word">waiting.</span></h2>
+          <p className="text-[#D1D5DB] mt-2">Pick a career, follow the system, build proof of skill.</p>
           <button className="btn btn-primary mt-6" onClick={onStart}>Start free today</button>
         </div>
       </section>
-      <footer className="border-t border-white/10 py-8 text-center text-sm text-slate-500">
+      <footer className="border-t border-[#F9FAFB]/15 py-8 text-center text-sm text-[#9CA3AF]">
         <Logo />
         <p className="mt-3">SKILLNEXUS AI MVP · Built for students, freshers and aspiring technology professionals.</p>
       </footer>
@@ -345,7 +348,7 @@ function Auth({ store, onBack, onAuth, onResetPassword }: {
         <h1 className="text-2xl font-extrabold mt-4">
           {mode === "signup" ? "Create your account" : mode === "login" ? "Welcome back" : "Reset local password"}
         </h1>
-        <p className="text-sm text-slate-400 mt-1">
+        <p className="text-sm text-[#D1D5DB] mt-1">
           Local demo auth: your account and progress stay in this browser. Production uses Supabase/Cognito — see docs.
         </p>
         <form onSubmit={submit} className="mt-6 space-y-4">
@@ -357,17 +360,17 @@ function Auth({ store, onBack, onAuth, onResetPassword }: {
             <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required /></div>
           <div><label className="lbl" htmlFor="pass">{mode === "forgot" ? "New password" : "Password"}</label>
             <input id="pass" type="password" className="input" value={pass} onChange={(e) => setPass(e.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"} required /></div>
-          {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+          {error && <p role="alert" className="text-sm text-[#F9FAFB]">{error}</p>}
           <button className="btn btn-primary w-full" type="submit">
             {mode === "signup" ? "Sign up and choose career" : mode === "login" ? "Log in" : "Reset password"}
           </button>
         </form>
         <div className="flex justify-between mt-5 text-sm">
-          {mode !== "login" && <button className="text-cyan-300 font-semibold" onClick={() => setMode("login")}>Log in</button>}
-          {mode !== "signup" && <button className="text-cyan-300 font-semibold" onClick={() => setMode("signup")}>Sign up</button>}
-          {mode !== "forgot" && <button className="text-slate-400 font-semibold" onClick={() => setMode("forgot")}>Forgot password?</button>}
+          {mode !== "login" && <button className="text-[#14A3B0] font-semibold" onClick={() => setMode("login")}>Log in</button>}
+          {mode !== "signup" && <button className="text-[#14A3B0] font-semibold" onClick={() => setMode("signup")}>Sign up</button>}
+          {mode !== "forgot" && <button className="text-[#D1D5DB] font-semibold" onClick={() => setMode("forgot")}>Forgot password?</button>}
         </div>
-        <p className="text-xs text-slate-500 mt-5">Google sign-in and email verification are production features via Supabase Auth / Amazon Cognito; they are not faked in this local MVP.</p>
+        <p className="text-xs text-[#9CA3AF] mt-5">Google sign-in and email verification are production features via Supabase Auth / Amazon Cognito; they are not faked in this local MVP.</p>
       </div>
     </main>
   );
@@ -388,9 +391,9 @@ function Shell({ account, view, setView, onLogout, onHome, children }: {
   ];
   return (
     <div className="lg:grid lg:grid-cols-[260px_1fr] min-h-screen">
-      <aside className="lg:sticky lg:top-0 lg:h-screen p-4 border-b lg:border-b-0 lg:border-r border-white/10">
+      <aside className="lg:sticky lg:top-0 lg:h-screen p-4 border-b lg:border-b-0 lg:border-r border-[#F9FAFB]/15">
         <button onClick={onHome} aria-label="SKILLNEXUS AI home"><Logo /></button>
-        <p className="text-xs text-slate-400 mt-3 px-1">{account.name}<br />{account.email}</p>
+        <p className="text-xs text-[#D1D5DB] mt-3 px-1">{account.name}<br />{account.email}</p>
         <nav className="mt-5 flex lg:flex-col gap-2 overflow-x-auto pb-1" aria-label="App">
           {nav.map(([v, label, icon]) => (
             <button key={v} className={`navbtn shrink-0 ${view === v ? "active" : ""}`} onClick={() => setView(v)} aria-current={view === v ? "page" : undefined}>
@@ -410,17 +413,17 @@ function Onboarding({ current, onPick }: { current: string; onPick: (id: string)
   return (
     <section>
       <h1 className="text-3xl font-extrabold">Choose your career path</h1>
-      <p className="text-slate-400 mt-2">You can switch later in settings. Progress is tracked separately per account.</p>
+      <p className="text-[#D1D5DB] mt-2">You can switch later in settings. Progress is tracked separately per account.</p>
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7" role="radiogroup" aria-label="Career path">
-        {CAREER_PATHS.map((p) => {
+        {CAREER_PATHS.map((p, pi) => {
           const s = pathStats(p);
           return (
             <button key={p.id} role="radio" aria-checked={picked === p.id} onClick={() => setPicked(p.id)}
               className="glass p-6 text-left" style={picked === p.id ? { borderColor: p.accent, boxShadow: `0 0 0 2px ${p.accent}55` } : undefined}>
               <GraduationCap style={{ color: p.accent }} />
               <h2 className="text-lg font-extrabold mt-2">{p.name}</h2>
-              <p className="text-sm text-slate-400 mt-1">{p.description}</p>
-              <p className="text-xs text-slate-500 mt-3">{s.topics} topics · {s.subtopics} subtopics · ~{s.hours} hrs</p>
+              <p className="text-sm text-[#D1D5DB] mt-1">{p.description}</p>
+              <p className="text-xs text-[#9CA3AF] mt-3">{s.topics} topics · {s.subtopics} subtopics · ~{s.hours} hrs</p>
             </button>
           );
         })}
@@ -453,7 +456,7 @@ function Dashboard({ account, data, path, go }: { account: Account; data: UserDa
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold">Welcome back, {account.name.split(" ")[0]} 👋</h1>
-          <p className="text-slate-400 mt-1">{path.name} · {path.tagline}</p>
+          <p className="text-[#D1D5DB] mt-1">{path.name} · {path.tagline}</p>
         </div>
         <button className="btn btn-primary" onClick={() => go("learn")}><PlayCircle size={18} /> {next ? `Resume: ${next.name}` : "Review roadmap"}</button>
       </div>
@@ -470,21 +473,21 @@ function Dashboard({ account, data, path, go }: { account: Account; data: UserDa
           <Ring pct={r.total} label="readiness" />
           <div>
             <h2 className="font-extrabold">Career readiness</h2>
-            <p className="text-sm text-slate-400 mt-1">Evidence of preparation across curriculum, assessments, projects, consistency and interview prep — not a job guarantee.</p>
+            <p className="text-sm text-[#D1D5DB] mt-1">Evidence of preparation across curriculum, assessments, projects, consistency and interview prep — not a job guarantee.</p>
             <button className="btn btn-ghost btn-sm mt-3" onClick={() => go("analytics")}>View breakdown</button>
           </div>
         </div>
         <div className="glass p-6 lg:col-span-2">
           <h2 className="font-extrabold">Weekly learning activity</h2>
           {week.every((w) => w.minutes === 0)
-            ? <p className="text-sm text-slate-400 mt-3">No study time logged yet. Open a topic in the tracker and log your first session — this chart is built only from your real activity.</p>
+            ? <p className="text-sm text-[#D1D5DB] mt-3">No study time logged yet. Open a topic in the tracker and log your first session — this chart is built only from your real activity.</p>
             : (
               <div className="flex items-end gap-3 h-36 mt-4" role="img" aria-label="Bar chart of study minutes for the last seven days">
                 {week.map((w) => (
                   <div key={w.date} className="flex-1 text-center">
-                    <div className="text-xs text-slate-400">{w.minutes}m</div>
-                    <div className="mx-auto mt-1 rounded-t-lg" style={{ height: `${Math.max(4, (w.minutes / maxMin) * 90)}px`, width: "70%", background: "linear-gradient(180deg,#22d3ee,#8b5cf6)" }} />
-                    <div className="text-xs text-slate-500 mt-1">{w.label}</div>
+                    <div className="text-xs text-[#D1D5DB]">{w.minutes}m</div>
+                    <div className="mx-auto mt-1 rounded-t-lg" style={{ height: `${Math.max(4, (w.minutes / maxMin) * 90)}px`, width: "70%", background: "#14A3B0" }} />
+                    <div className="text-xs text-[#9CA3AF] mt-1">{w.label}</div>
                   </div>
                 ))}
               </div>
@@ -496,28 +499,28 @@ function Dashboard({ account, data, path, go }: { account: Account; data: UserDa
         <div className="glass p-6">
           <h2 className="font-extrabold">Upcoming tasks</h2>
           {plannedToday.length || next ? (
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
-              {plannedToday.map((t) => <li key={t.id}>📌 {t.name} <span className="text-slate-500">({t.moduleTitle})</span></li>)}
+            <ul className="mt-3 space-y-2 text-sm text-[#E5E7EB]">
+              {plannedToday.map((t) => <li key={t.id}>📌 {t.name} <span className="text-[#9CA3AF]">({t.moduleTitle})</span></li>)}
               {next && !plannedToday.some((t) => t.id === next.id) && <li>▶ Next up: {next.name}</li>}
             </ul>
-          ) : <p className="text-sm text-slate-400 mt-3">Nothing planned. Add topics in the study planner.</p>}
+          ) : <p className="text-sm text-[#D1D5DB] mt-3">Nothing planned. Add topics in the study planner.</p>}
           <button className="btn btn-ghost btn-sm mt-4" onClick={() => go("planner")}>Open planner</button>
         </div>
         <div className="glass p-6">
           <h2 className="font-extrabold">Skills in progress</h2>
           {inProgress.length
-            ? <ul className="mt-3 space-y-2 text-sm text-slate-300">{inProgress.map((t) => <li key={t.id}>{t.name} — {topicProgress(t, data.progress).pct}%</li>)}</ul>
-            : <p className="text-sm text-slate-400 mt-3">Start a subtopic in the tracker and it will appear here.</p>}
+            ? <ul className="mt-3 space-y-2 text-sm text-[#E5E7EB]">{inProgress.map((t) => <li key={t.id}>{t.name} — {topicProgress(t, data.progress).pct}%</li>)}</ul>
+            : <p className="text-sm text-[#D1D5DB] mt-3">Start a subtopic in the tracker and it will appear here.</p>}
           <h2 className="font-extrabold mt-5">Recently mastered</h2>
           {mastered.length
-            ? <ul className="mt-2 space-y-1 text-sm text-slate-300">{mastered.map((t) => <li key={t.id}>✓ {t.name}</li>)}</ul>
-            : <p className="text-sm text-slate-400 mt-2">Complete every subtopic of a topic to master it.</p>}
+            ? <ul className="mt-2 space-y-1 text-sm text-[#E5E7EB]">{mastered.map((t) => <li key={t.id}>✓ {t.name}</li>)}</ul>
+            : <p className="text-sm text-[#D1D5DB] mt-2">Complete every subtopic of a topic to master it.</p>}
         </div>
         <div className="glass p-6">
-          <h2 className="font-extrabold flex items-center gap-2"><Trophy size={18} className="text-amber-300" /> Achievements</h2>
+          <h2 className="font-extrabold flex items-center gap-2"><Trophy size={18} className="text-[#14A3B0]" /> Achievements</h2>
           {achievements.length
-            ? <ul className="mt-3 space-y-2 text-sm text-slate-300">{achievements.map((a) => <li key={a}>🏆 {a}</li>)}</ul>
-            : <p className="text-sm text-slate-400 mt-3">Complete a topic, take an assessment or add a project to earn your first achievement.</p>}
+            ? <ul className="mt-3 space-y-2 text-sm text-[#E5E7EB]">{achievements.map((a) => <li key={a}>🏆 {a}</li>)}</ul>
+            : <p className="text-sm text-[#D1D5DB] mt-3">Complete a topic, take an assessment or add a project to earn your first achievement.</p>}
           <button className="btn btn-ghost btn-sm mt-4" onClick={() => go("mentor")}><Bot size={16} /> Ask Nexus Mentor for today’s plan</button>
         </div>
       </div>
@@ -570,7 +573,7 @@ function Learn({ data, path, updateData, touch, flash, go }: {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold">{path.name} learning tracker</h1>
-          <p className="text-slate-400 mt-1">{pp.pct}% complete · {pp.completedTopics}/{pp.totalTopics} topics · progress is derived from subtopics.</p>
+          <p className="text-[#D1D5DB] mt-1">{pp.pct}% complete · {pp.completedTopics}/{pp.totalTopics} topics · progress is derived from subtopics.</p>
           <div className="mt-3 max-w-md"><Bar pct={pp.pct} /></div>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -585,7 +588,7 @@ function Learn({ data, path, updateData, touch, flash, go }: {
 
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-56">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" aria-hidden />
           <input className="input pl-9" placeholder="Search topics and subtopics…" value={query}
             onChange={(e) => setQuery(e.target.value)} aria-label="Search topics" />
         </div>
@@ -609,7 +612,7 @@ function Learn({ data, path, updateData, touch, flash, go }: {
                   <span>
                     <span className="chip mr-2">{m.level}</span>
                     <strong>{m.title}</strong>
-                    <span className="text-slate-500 text-sm"> · {moduleProgress(m.topics, data.progress)}%</span>
+                    <span className="text-[#9CA3AF] text-sm"> · {moduleProgress(m.topics, data.progress)}%</span>
                   </span>
                   {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                 </button>
@@ -623,16 +626,16 @@ function Learn({ data, path, updateData, touch, flash, go }: {
                           <button onClick={() => { setSelectedId(t.id); updateData((d) => ({ ...d, lastTopicId: t.id })); }}
                             className="w-full text-left rounded-xl px-4 py-3 border transition"
                             style={{
-                              borderColor: selected.id === t.id ? "rgba(139,92,246,.7)" : "rgba(255,255,255,.08)",
-                              background: selected.id === t.id ? "rgba(124,58,237,.16)" : "rgba(255,255,255,.03)",
+                              borderColor: selected.id === t.id ? "rgba(20,163,176,.8)" : "rgba(249,250,251,.08)",
+                              background: selected.id === t.id ? "rgba(20,163,176,.10)" : "rgba(249,250,251,.03)",
                             }}
                             aria-current={selected.id === t.id ? "true" : undefined}>
                             <span className="flex flex-wrap items-center gap-2">
                               <strong className="text-sm">{t.name}</strong>
                               <span className="chip">{tp.status.replace("-", " ")}</span>
-                              {data.bookmarks.includes(t.id) && <Bookmark size={14} className="text-cyan-300" aria-label="Bookmarked" />}
-                              {data.difficult.includes(t.id) && <AlertTriangle size={14} className="text-amber-300" aria-label="Marked difficult" />}
-                              <span className="ml-auto text-xs text-slate-500">{tp.done}/{tp.total} subtopics · {tp.pct}%</span>
+                              {data.bookmarks.includes(t.id) && <Bookmark size={14} className="text-[#14A3B0]" aria-label="Bookmarked" />}
+                              {data.difficult.includes(t.id) && <AlertTriangle size={14} className="text-[#14A3B0]" aria-label="Marked difficult" />}
+                              <span className="ml-auto text-xs text-[#9CA3AF]">{tp.done}/{tp.total} subtopics · {tp.pct}%</span>
                             </span>
                           </button>
                         </li>
@@ -644,22 +647,22 @@ function Learn({ data, path, updateData, touch, flash, go }: {
             );
           })}
           {topics.filter(matches).length === 0 && (
-            <div className="glass p-8 text-center text-slate-400">No topics match this filter. Try clearing search or choosing “all”.</div>
+            <div className="glass p-8 text-center text-[#D1D5DB]">No topics match this filter. Try clearing search or choosing “all”.</div>
           )}
         </div>
 
         <article className="glass p-6 xl:sticky xl:top-6" aria-label={`Topic detail: ${selected.name}`}>
           <span className="chip">{selected.level}</span> <span className="chip">{selected.moduleTitle}</span>
           <h2 className="text-2xl font-extrabold mt-3">{selected.name}</h2>
-          <p className="text-sm text-slate-300 mt-2">{selected.summary}</p>
-          <p className="text-xs text-slate-500 mt-3">
+          <p className="text-sm text-[#E5E7EB] mt-2">{selected.summary}</p>
+          <p className="text-xs text-[#9CA3AF] mt-3">
             ~{selected.estimatedMinutes} min · {selected.difficulty} · Prerequisite: {selected.prerequisites.join(", ")}
           </p>
           <div className="mt-3"><Bar pct={selProg.pct} /></div>
-          <p className="text-xs text-slate-500 mt-1">{selProg.done}/{selProg.total} subtopics completed</p>
+          <p className="text-xs text-[#9CA3AF] mt-1">{selProg.done}/{selProg.total} subtopics completed</p>
 
           <h3 className="font-bold mt-5">Learning objectives</h3>
-          <ul className="list-disc pl-5 text-sm text-slate-300 mt-1 space-y-1">
+          <ul className="list-disc pl-5 text-sm text-[#E5E7EB] mt-1 space-y-1">
             {selected.objectives.map((o) => <li key={o}>{o}</li>)}
           </ul>
 
@@ -668,7 +671,7 @@ function Learn({ data, path, updateData, touch, flash, go }: {
             {selected.subtopics.map((s) => {
               const st = data.progress[s.id] ?? "not-started";
               return (
-                <li key={s.id} className="rounded-xl border border-white/10 p-3">
+                <li key={s.id} className="rounded-xl border border-[#F9FAFB]/15 p-3">
                   <p className="text-sm font-semibold">{s.name}</p>
                   <div className="flex gap-2 mt-2 flex-wrap" role="group" aria-label={`Status for ${s.name}`}>
                     {(["not-started", "in-progress", "completed"] as Status[]).map((status) => (
@@ -684,16 +687,16 @@ function Learn({ data, path, updateData, touch, flash, go }: {
           </ul>
 
           <h3 className="font-bold mt-5">Practical exercise</h3>
-          <p className="text-sm text-slate-300 mt-1">{selected.exercise}</p>
-          {selected.miniProject && <><h3 className="font-bold mt-4">Mini-project</h3><p className="text-sm text-slate-300 mt-1">{selected.miniProject}</p></>}
+          <p className="text-sm text-[#E5E7EB] mt-1">{selected.exercise}</p>
+          {selected.miniProject && <><h3 className="font-bold mt-4">Mini-project</h3><p className="text-sm text-[#E5E7EB] mt-1">{selected.miniProject}</p></>}
           <h3 className="font-bold mt-4">Assessment</h3>
-          <p className="text-sm text-slate-300 mt-1">{selected.assessment}</p>
+          <p className="text-sm text-[#E5E7EB] mt-1">{selected.assessment}</p>
           <button className="btn btn-ghost btn-sm mt-2" onClick={() => go("assessments")}><Target size={15} /> Go to assessments</button>
 
           <h3 className="font-bold mt-5">Recommended resources</h3>
           <ul className="text-sm mt-1 space-y-1">
             {selected.resources.map((r) => (
-              <li key={r.url}><a className="text-cyan-300 underline" href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>
+              <li key={r.url}><a className="text-[#14A3B0] underline" href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>
             ))}
           </ul>
 
@@ -729,7 +732,7 @@ function Learn({ data, path, updateData, touch, flash, go }: {
               flash(`Logged ${minutes} minutes on ${selected.name}.`);
             }}><Timer size={16} /> Log time</button>
           </div>
-          <p className="text-xs text-slate-500 mt-3">
+          <p className="text-xs text-[#9CA3AF] mt-3">
             Time on this topic: {data.timeLog.filter((x) => x.topicId === selected.id).reduce((n, x) => n + x.minutes, 0)} min
           </p>
         </article>
@@ -755,21 +758,21 @@ function Planner({ data, path, updateData, flash }: {
     <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-extrabold">Study planner</h1>
-        <p className="text-slate-400 mt-1">Set goals and plan topics for the week ahead.</p>
+        <p className="text-[#D1D5DB] mt-1">Set goals and plan topics for the week ahead.</p>
       </div>
       <div className="grid md:grid-cols-3 gap-4">
         <div className="glass p-5">
           <label className="lbl" htmlFor="daily-goal">Daily study goal (minutes)</label>
           <input id="daily-goal" type="number" min={5} max={600} className="input" value={data.goals.dailyMinutes}
             onChange={(e) => updateData((d) => ({ ...d, goals: { ...d.goals, dailyMinutes: Number(e.target.value) || 0 } }))} />
-          <p className="text-sm text-slate-400 mt-2">Today: {todayMin}/{data.goals.dailyMinutes} min</p>
+          <p className="text-sm text-[#D1D5DB] mt-2">Today: {todayMin}/{data.goals.dailyMinutes} min</p>
           <div className="mt-2"><Bar pct={data.goals.dailyMinutes ? Math.min(100, Math.round((todayMin / data.goals.dailyMinutes) * 100)) : 0} /></div>
         </div>
         <div className="glass p-5">
           <label className="lbl" htmlFor="weekly-goal">Weekly topic goal</label>
           <input id="weekly-goal" type="number" min={1} max={50} className="input" value={data.goals.weeklyTopics}
             onChange={(e) => updateData((d) => ({ ...d, goals: { ...d.goals, weeklyTopics: Number(e.target.value) || 0 } }))} />
-          <p className="text-sm text-slate-400 mt-2">Planned this week: {thisWeekPlanned} topics</p>
+          <p className="text-sm text-[#D1D5DB] mt-2">Planned this week: {thisWeekPlanned} topics</p>
         </div>
         <div className="glass p-5">
           <h2 className="font-extrabold">Add to plan</h2>
@@ -796,9 +799,9 @@ function Planner({ data, path, updateData, flash }: {
                   const t = findTopic(id)?.topic;
                   if (!t) return null;
                   return (
-                    <li key={id} className="flex items-start justify-between gap-2 rounded-lg border border-white/10 px-3 py-2">
-                      <span>{t.name}<span className="block text-xs text-slate-500">{t.moduleTitle}</span></span>
-                      <button aria-label={`Remove ${t.name} from ${day.label}`} className="text-red-300"
+                    <li key={id} className="flex items-start justify-between gap-2 rounded-lg border border-[#F9FAFB]/15 px-3 py-2">
+                      <span>{t.name}<span className="block text-xs text-[#9CA3AF]">{t.moduleTitle}</span></span>
+                      <button aria-label={`Remove ${t.name} from ${day.label}`} className="text-[#F9FAFB]"
                         onClick={() => updateData((d) => ({ ...d, plan: { ...d.plan, [day.key]: (d.plan[day.key] ?? []).filter((x) => x !== id) } }))}>
                         <Trash2 size={15} />
                       </button>
@@ -806,7 +809,7 @@ function Planner({ data, path, updateData, flash }: {
                   );
                 })}
               </ul>
-            ) : <p className="text-sm text-slate-500 mt-3">No topics planned.</p>}
+            ) : <p className="text-sm text-[#9CA3AF] mt-3">No topics planned.</p>}
           </div>
         ))}
       </div>
@@ -863,8 +866,8 @@ function Mentor({ data, path, updateData }: { data: UserData; path: ReturnType<t
     <section className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold flex items-center gap-2"><Bot className="text-violet-300" /> Nexus Mentor</h1>
-          <p className="text-slate-400 mt-1">
+          <h1 className="text-3xl font-extrabold flex items-center gap-2"><Bot className="text-[#14A3B0]" /> Nexus Mentor</h1>
+          <p className="text-[#D1D5DB] mt-1">
             Context: {path.name} · {pp.pct}% complete{current ? ` · current topic: ${current.name}` : ""}
             {mode === "llm" ? " · Live LLM connected" : mode === "local-guidance" ? " · Local study-guidance mode (no LLM key configured)" : ""}
           </p>
@@ -884,8 +887,8 @@ function Mentor({ data, path, updateData }: { data: UserData; path: ReturnType<t
 
       <div className="glass p-5 min-h-[420px] max-h-[62vh] overflow-y-auto space-y-4" aria-live="polite" aria-label="Mentor conversation">
         {data.chat.length === 0 && (
-          <div className="text-slate-400 text-sm space-y-2">
-            <p><strong className="text-white">Ask me anything about your learning.</strong></p>
+          <div className="text-[#D1D5DB] text-sm space-y-2">
+            <p><strong className="text-[#FFFFFF]">Ask me anything about your learning.</strong></p>
             <p>Try: “Explain Python decorators with an example”, “Quiz me on SQL joins”, or “I am stuck on recursion — give me a hint, not the answer.”</p>
           </div>
         )}
@@ -893,8 +896,8 @@ function Mentor({ data, path, updateData }: { data: UserData; path: ReturnType<t
           <div key={i} className={`flex ${c.role === "user" ? "justify-end" : "justify-start"}`}>
             <div className="max-w-[85%] rounded-2xl px-4 py-3 text-sm"
               style={c.role === "user"
-                ? { background: "linear-gradient(92deg,#7c3aed,#2563eb)", color: "#fff" }
-                : { background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)" }}>
+                ? { background: "#14A3B0", color: "#111827" }
+                : { background: "rgba(249,250,251,.06)", border: "1px solid rgba(249,250,251,.1)" }}>
               <div className="text-[11px] font-bold uppercase tracking-wide opacity-70 mb-1">
                 {c.role === "user" ? "You" : "Nexus Mentor"}{c.mode === "local-guidance" ? " · local guidance" : c.mode === "llm" ? " · live AI" : ""}
               </div>
@@ -904,7 +907,7 @@ function Mentor({ data, path, updateData }: { data: UserData; path: ReturnType<t
         ))}
         {typing && (
           <div className="flex justify-start" aria-label="Mentor is typing">
-            <div className="rounded-2xl px-4 py-3 border border-white/10 bg-white/5 flex gap-1.5">
+            <div className="rounded-2xl px-4 py-3 border border-[#F9FAFB]/15 bg-[#F9FAFB]/5 flex gap-1.5">
               <span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" />
             </div>
           </div>
@@ -918,7 +921,7 @@ function Mentor({ data, path, updateData }: { data: UserData; path: ReturnType<t
           placeholder="Ask Nexus Mentor… (explain, quiz, hint, plan, debug)" disabled={typing} />
         <button className="btn btn-primary" type="submit" disabled={typing || !input.trim()}><Send size={17} /> Send</button>
       </form>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-[#9CA3AF]">
         Live AI is bring-your-own-key: set LLM_API_KEY in .env.local (server-side only). Without it, the mentor uses clearly labelled local study guidance from your curriculum and progress.
       </p>
     </section>
@@ -977,7 +980,7 @@ function Assessments({ data, path, updateData, touch, flash }: {
     <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-extrabold">Assessments</h1>
-        <p className="text-slate-400 mt-1">Topic checks, module tests and curated core quizzes. Scores feed your readiness analytics and mentor context.</p>
+        <p className="text-[#D1D5DB] mt-1">Topic checks, module tests and curated core quizzes. Scores feed your readiness analytics and mentor context.</p>
       </div>
       <div className="glass p-5 flex flex-wrap gap-3 items-end">
         <div className="flex-1 min-w-64">
@@ -1001,7 +1004,7 @@ function Assessments({ data, path, updateData, touch, flash }: {
         <div className="glass p-6 space-y-6">
           <h2 className="text-xl font-extrabold">{quiz.label}</h2>
           {quiz.questions.map((q, qi) => (
-            <fieldset key={qi} className="border border-white/10 rounded-2xl p-4">
+            <fieldset key={qi} className="border border-[#F9FAFB]/15 rounded-2xl p-4">
               <legend className="font-semibold px-1">{qi + 1}. {q.q}</legend>
               <div className="space-y-2 mt-2">
                 {q.options.map((opt, oi) => {
@@ -1011,8 +1014,8 @@ function Assessments({ data, path, updateData, touch, flash }: {
                   return (
                     <label key={oi} className="flex items-center gap-3 rounded-xl px-3 py-2 cursor-pointer border"
                       style={{
-                        borderColor: correct ? "rgba(52,211,153,.7)" : wrong ? "rgba(248,113,113,.7)" : "rgba(255,255,255,.1)",
-                        background: correct ? "rgba(52,211,153,.12)" : wrong ? "rgba(248,113,113,.12)" : chosen ? "rgba(124,58,237,.18)" : "transparent",
+                        borderColor: correct ? "rgba(20,163,176,.85)" : wrong ? "rgba(249,250,251,.4)" : "rgba(249,250,251,.1)",
+                        background: correct ? "rgba(20,163,176,.12)" : wrong ? "rgba(249,250,251,.06)" : chosen ? "rgba(20,163,176,.14)" : "transparent",
                       }}>
                       <input type="radio" name={`q-${qi}`} checked={chosen} disabled={submitted}
                         onChange={() => setAnswers((a) => ({ ...a, [qi]: oi }))} />
@@ -1021,7 +1024,7 @@ function Assessments({ data, path, updateData, touch, flash }: {
                   );
                 })}
               </div>
-              {submitted && <p className="text-sm text-slate-300 mt-3"><strong>{answers[qi] === q.answer ? "✓ Correct." : "✗ Not quite."}</strong> {q.explanation}</p>}
+              {submitted && <p className="text-sm text-[#E5E7EB] mt-3"><strong>{answers[qi] === q.answer ? "✓ Correct." : "✗ Not quite."}</strong> {q.explanation}</p>}
             </fieldset>
           ))}
           {!submitted
@@ -1029,7 +1032,7 @@ function Assessments({ data, path, updateData, touch, flash }: {
             : (
               <div className="space-y-2">
                 <p className="text-lg font-extrabold">Score: {score}/{quiz.questions.length} ({Math.round((score / quiz.questions.length) * 100)}%)</p>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-[#D1D5DB]">
                   {score / quiz.questions.length >= 0.8 ? "Strong work — move to the practical exercise or next topic."
                     : score / quiz.questions.length >= 0.5 ? "Good base. Revisit the explanations above, mark weak topics difficult, then retry."
                     : "This exposed useful gaps. Re-study the topic subtopics, ask Nexus Mentor for hints, then retake."}
@@ -1045,15 +1048,15 @@ function Assessments({ data, path, updateData, touch, flash }: {
         {data.attempts.length ? (
           <ul className="mt-3 space-y-2 text-sm">
             {data.attempts.slice(0, 12).map((a) => (
-              <li key={a.id} className="flex flex-wrap justify-between gap-2 border border-white/10 rounded-xl px-4 py-3">
-                <span>{a.label} <span className="text-slate-500">· {a.date}</span>
-                  {a.weakTags.length > 0 && <span className="block text-xs text-amber-300">Weak: {a.weakTags.join(", ")}</span>}
+              <li key={a.id} className="flex flex-wrap justify-between gap-2 border border-[#F9FAFB]/15 rounded-xl px-4 py-3">
+                <span>{a.label} <span className="text-[#9CA3AF]">· {a.date}</span>
+                  {a.weakTags.length > 0 && <span className="block text-xs text-[#14A3B0]">Weak: {a.weakTags.join(", ")}</span>}
                 </span>
                 <strong>{a.score}/{a.total} ({Math.round((a.score / Math.max(1, a.total)) * 100)}%)</strong>
               </li>
             ))}
           </ul>
-        ) : <p className="text-sm text-slate-400 mt-2">No attempts yet. Your first score establishes the assessment component of readiness.</p>}
+        ) : <p className="text-sm text-[#D1D5DB] mt-2">No attempts yet. Your first score establishes the assessment component of readiness.</p>}
       </div>
     </section>
   );
@@ -1093,7 +1096,7 @@ function Projects({ data, updateData, touch, flash }: {
     <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-extrabold">Project portfolio</h1>
-        <p className="text-slate-400 mt-1">Evidence beats checklists. Four solid projects max out the project component of readiness.</p>
+        <p className="text-[#D1D5DB] mt-1">Evidence beats checklists. Four solid projects max out the project component of readiness.</p>
       </div>
       <form onSubmit={save} className="glass p-6 grid md:grid-cols-2 gap-4">
         <h2 className="font-extrabold md:col-span-2">{form.id ? "Edit project" : "Add a project"}</h2>
@@ -1108,7 +1111,7 @@ function Projects({ data, updateData, touch, flash }: {
         {field("Live deployment URL", "liveUrl", "https://your-app.vercel.app", "url")}
         {field("Skills demonstrated", "skills", "RAG, embeddings, API design")}
         {field("Completion date", "completionDate", "", "date")}
-        {error && <p role="alert" className="text-sm text-red-300 md:col-span-2">{error}</p>}
+        {error && <p role="alert" className="text-sm text-[#F9FAFB] md:col-span-2">{error}</p>}
         <div className="md:col-span-2 flex gap-2">
           <button className="btn btn-primary" type="submit"><Plus size={16} /> {form.id ? "Save changes" : "Add project"}</button>
           {form.id && <button type="button" className="btn btn-ghost" onClick={() => setForm(blank)}>Cancel edit</button>}
@@ -1120,8 +1123,8 @@ function Projects({ data, updateData, touch, flash }: {
           {data.projects.map((p) => (
             <article key={p.id} className="glass p-6">
               <h3 className="font-extrabold text-lg">{p.name}</h3>
-              <p className="text-sm text-slate-300 mt-1">{p.description}</p>
-              <p className="text-xs text-slate-500 mt-3">Tech: {p.technologies}{p.skills ? ` · Skills: ${p.skills}` : ""}{p.completionDate ? ` · Completed ${p.completionDate}` : ""}</p>
+              <p className="text-sm text-[#E5E7EB] mt-1">{p.description}</p>
+              <p className="text-xs text-[#9CA3AF] mt-3">Tech: {p.technologies}{p.skills ? ` · Skills: ${p.skills}` : ""}{p.completionDate ? ` · Completed ${p.completionDate}` : ""}</p>
               <div className="flex flex-wrap gap-2 mt-4">
                 {p.githubUrl && <a className="btn btn-ghost btn-sm" href={p.githubUrl} target="_blank" rel="noreferrer">GitHub</a>}
                 {p.liveUrl && <a className="btn btn-ghost btn-sm" href={p.liveUrl} target="_blank" rel="noreferrer">Live demo</a>}
@@ -1137,7 +1140,7 @@ function Projects({ data, updateData, touch, flash }: {
           ))}
         </div>
       ) : (
-        <div className="glass p-8 text-center text-slate-400">
+        <div className="glass p-8 text-center text-[#D1D5DB]">
           No projects yet. Finish a mini-project from your current topic and add it here with links.
         </div>
       )}
@@ -1158,26 +1161,26 @@ function Analytics({ data, path, go }: { data: UserData; path: ReturnType<typeof
     <section className="space-y-6">
       <div>
         <h1 className="text-3xl font-extrabold">Career readiness analytics</h1>
-        <p className="text-slate-400 mt-1 max-w-3xl">
-          Transparent scoring from your actual activity. This measures <strong className="text-slate-200">evidence of preparation</strong> —
+        <p className="text-[#D1D5DB] mt-1 max-w-3xl">
+          Transparent scoring from your actual activity. This measures <strong className="text-[#FFFFFF]">evidence of preparation</strong> —
           completing checklists does not by itself make anyone industry-ready or guarantee a job.
         </p>
       </div>
       <div className="grid lg:grid-cols-3 gap-5">
         <div className="glass p-6 flex flex-col items-center gap-4">
           <Ring pct={r.total} label="readiness score" />
-          <p className="text-sm text-slate-400 text-center">{path.name} · {pp.completedTopics}/{pp.totalTopics} topics complete</p>
+          <p className="text-sm text-[#D1D5DB] text-center">{path.name} · {pp.completedTopics}/{pp.totalTopics} topics complete</p>
         </div>
         <div className="glass p-6 lg:col-span-2 space-y-4">
           <h2 className="font-extrabold">Score breakdown</h2>
           {r.components.map((c) => (
             <div key={c.label}>
               <div className="flex justify-between text-sm">
-                <span>{c.label} <span className="text-slate-500">(weight {c.weight}%)</span></span>
+                <span>{c.label} <span className="text-[#9CA3AF]">(weight {c.weight}%)</span></span>
                 <span>{c.pct}% → <strong>{c.points}/{c.weight} pts</strong></span>
               </div>
               <div className="mt-1"><Bar pct={c.pct} /></div>
-              <p className="text-xs text-slate-500 mt-1">{c.hint}</p>
+              <p className="text-xs text-[#9CA3AF] mt-1">{c.hint}</p>
             </div>
           ))}
         </div>
@@ -1190,15 +1193,15 @@ function Analytics({ data, path, go }: { data: UserData; path: ReturnType<typeof
       </div>
       <div className="grid lg:grid-cols-2 gap-5">
         <div className="glass p-6">
-          <h2 className="font-extrabold flex items-center gap-2"><AlertTriangle size={18} className="text-amber-300" /> Weak areas</h2>
+          <h2 className="font-extrabold flex items-center gap-2"><AlertTriangle size={18} className="text-[#14A3B0]" /> Weak areas</h2>
           {r.weakAreas.length
-            ? <ul className="mt-3 space-y-2 text-sm text-slate-300">{r.weakAreas.map((w) => <li key={w}>• {w}</li>)}</ul>
-            : <p className="text-sm text-slate-400 mt-3">None detected yet. Low quiz scores and topics you mark difficult will appear here.</p>}
+            ? <ul className="mt-3 space-y-2 text-sm text-[#E5E7EB]">{r.weakAreas.map((w) => <li key={w}>• {w}</li>)}</ul>
+            : <p className="text-sm text-[#D1D5DB] mt-3">None detected yet. Low quiz scores and topics you mark difficult will appear here.</p>}
           <button className="btn btn-ghost btn-sm mt-4" onClick={() => go("assessments")}>Take an assessment</button>
         </div>
         <div className="glass p-6">
           <h2 className="font-extrabold">Recommended next steps</h2>
-          <ol className="list-decimal pl-5 mt-3 space-y-2 text-sm text-slate-300">
+          <ol className="list-decimal pl-5 mt-3 space-y-2 text-sm text-[#E5E7EB]">
             {r.nextSteps.map((s) => <li key={s}>{s}</li>)}
           </ol>
           <div className="flex gap-2 mt-4 flex-wrap">
@@ -1220,7 +1223,7 @@ function SettingsView({ account, data, onPath, onName, onReset, flash }: {
     <section className="space-y-6 max-w-3xl">
       <div>
         <h1 className="text-3xl font-extrabold">Profile & settings</h1>
-        <p className="text-slate-400 mt-1">Local demo account — data is stored only in this browser.</p>
+        <p className="text-[#D1D5DB] mt-1">Local demo account — data is stored only in this browser.</p>
       </div>
       <div className="glass p-6 space-y-4">
         <div>
@@ -1230,26 +1233,26 @@ function SettingsView({ account, data, onPath, onName, onReset, flash }: {
             <button className="btn btn-primary" onClick={() => { if (name.trim().length >= 2) { onName(name.trim()); flash("Name updated."); } }}>Save</button>
           </div>
         </div>
-        <p className="text-sm text-slate-400">Email: {account.email}</p>
+        <p className="text-sm text-[#D1D5DB]">Email: {account.email}</p>
         <div>
           <label className="lbl" htmlFor="set-path">Career path</label>
           <select id="set-path" className="input" value={account.pathId} onChange={(e) => { onPath(e.target.value); flash("Career path changed."); }}>
             {CAREER_PATHS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
-          <p className="text-xs text-slate-500 mt-1">Progress is stored per subtopic, so switching paths does not delete your work.</p>
+          <p className="text-xs text-[#9CA3AF] mt-1">Progress is stored per subtopic, so switching paths does not delete your work.</p>
         </div>
       </div>
       <div className="glass p-6">
         <h2 className="font-extrabold">Your local data</h2>
-        <p className="text-sm text-slate-400 mt-2">
+        <p className="text-sm text-[#D1D5DB] mt-2">
           {Object.values(data.progress).filter((s) => s === "completed").length} completed subtopics · {data.attempts.length} assessment attempts · {data.projects.length} projects · {data.chat.length} mentor messages.
         </p>
         <button className="btn btn-danger btn-sm mt-4" onClick={() => {
           if (window.confirm("Reset ALL progress and data for this local account? This cannot be undone.")) onReset();
         }}><RotateCcw size={15} /> Reset all my data</button>
       </div>
-      <div className="glass p-6 text-sm text-slate-400 space-y-2">
-        <h2 className="font-extrabold text-white">Production upgrade path</h2>
+      <div className="glass p-6 text-sm text-[#D1D5DB] space-y-2">
+        <h2 className="font-extrabold text-[#FFFFFF]">Production upgrade path</h2>
         <p>Connect Supabase (free tier) for real authentication, email verification, Google sign-in and per-user database progress, or Amazon Cognito + Amplify if you prefer AWS. Add an LLM API key server-side for live Nexus Mentor answers. See the docs folder in the repository.</p>
       </div>
     </section>
