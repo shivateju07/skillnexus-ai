@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BarChart3, Bookmark, Bot, CalendarDays, CheckCircle2, ChevronDown, ChevronRight,
-  ClipboardList, Flame, FolderKanban, GraduationCap, LayoutDashboard, LogOut,
+  Flame, FolderKanban, GraduationCap, LayoutDashboard, LogOut,
   PlayCircle, Search, Settings, Sparkles, Target, Timer, Trophy, AlertTriangle,
   BookOpen, Send, Trash2, Pencil, Plus, RotateCcw, Star,
 } from "lucide-react";
@@ -175,139 +175,397 @@ function Logo() {
 }
 
 function Landing({ onStart, onExplore, loggedIn }: { onStart: () => void; onExplore: (id: string) => void; loggedIn: boolean }) {
-  const features = [
-    { icon: <BookOpen size={20} />, title: "Complete roadmaps", text: "Five careers broken into levels, modules, topics and subtopics — beginner to industry-ready, nothing skipped." },
-    { icon: <ClipboardList size={20} />, title: "Learning tracker", text: "Subtopic status, notes, bookmarks, target dates and time logging with accurate progress roll-ups." },
-    { icon: <Bot size={20} />, title: "Nexus Mentor", text: "A context-aware tutor that knows your path, progress and weak areas — hints first, solutions second." },
-    { icon: <Target size={20} />, title: "Assessments", text: "Quizzes and topic checks with explanations, attempt history and weak-area detection." },
-    { icon: <FolderKanban size={20} />, title: "Project portfolio", text: "Record projects with GitHub and live links as evidence of skill, not just checklists." },
-    { icon: <BarChart3 size={20} />, title: "Readiness analytics", text: "Transparent weighted scoring across curriculum, assessments, projects, consistency and interview prep." },
+  const rootRef = useRef<HTMLDivElement>(null);
+  const paths = [
+    { id: "ai-engineer", name: "AI Engineer", panelName: "AI Engineer", sub: "Roadmap · Live" },
+    { id: "ml-engineer", name: "ML Engineer", panelName: "Machine Learning Engineer", sub: "Assessments · Live" },
+    { id: "data-analyst", name: "Data Analyst", panelName: "Data Analyst", sub: "SQL · Analytics" },
+    { id: "python-developer", name: "Python Developer", panelName: "Python Developer", sub: "Projects · Proof" },
+    { id: "software-engineer", name: "Software Engineer", panelName: "Software Engineer", sub: "DSA · Interview prep" },
   ];
+  const cards = [
+    { title: "Roadmaps with sequence", text: "Level → Module → Topic → Subtopic. Always know what to learn next, and why it comes next." },
+    { title: "Tracker that tells truth", text: "Status, notes, bookmarks, difficult flags, target dates and time logging. Percentages are derived, never stored twice." },
+    { title: "Assessments & weak areas", text: "Topic checks and module tests with explanations, attempt history and weak-area detection across Python, SQL, ML and DSA." },
+    { title: "Daily study planner", text: "Daily and weekly goals with a 7-day topic planner, streaks and upcoming tasks from your real activity." },
+    { title: "Nexus Mentor", text: "Context-aware guidance using your path, current topic and weak areas. Live LLM answers with your own key; honest local fallback otherwise." },
+    { title: "Project portfolio", text: "Record projects with technologies, GitHub and live links — the proof layer recruiters actually open." },
+  ];
+  const steps = [
+    { title: "Pick a path", text: "Choose one career direction. One path, finished, beats five paths sampled." },
+    { title: "Study subtopics", text: "Small units, daily plan, notes in your own words. Confidence from revision." },
+    { title: "Test & build", text: "Assessments expose weak areas. Projects turn knowledge into evidence." },
+    { title: "Prove readiness", text: "A transparent score from curriculum, tests, projects and consistency." },
+  ];
+  const bars = [
+    { label: "Curriculum", weight: 35 },
+    { label: "Assessments", weight: 25 },
+    { label: "Projects", weight: 20 },
+    { label: "Consistency", weight: 10 },
+    { label: "Interview / DSA", weight: 10 },
+  ];
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const q = <T extends Element>(sel: string) => root.querySelector<T>(sel);
+    const qa = <T extends Element>(sel: string) => Array.from(root.querySelectorAll<T>(sel));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) root.classList.add("snx-reduced");
+
+    // Portfolio-style scroll intro: dark -> letters -> floating cards -> melt to cover
+    const intro = q<HTMLElement>(".snx-intro");
+    const stage = q<HTMLElement>(".snx-stage");
+    const core = q<HTMLElement>(".snx-intro-core");
+    const eyebrow = q<HTMLElement>(".snx-intro-eyebrow");
+    const sub = q<HTMLElement>(".snx-intro-sub");
+    const rings = q<HTMLElement>(".snx-rings");
+    const cue = q<HTMLElement>(".snx-scroll-cue");
+    const letters = qa<HTMLElement>(".snx-flex-name span");
+    const floatCards = qa<HTMLElement>(".snx-float-card");
+    const badges = qa<HTMLElement>(".snx-badge");
+    const clamp = (v: number) => Math.max(0, Math.min(1, v));
+    const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const from = [[-260, -150, -14], [280, -170, 12], [-300, 190, 10], [300, 180, -11], [0, 260, 5]];
+
+    const renderIntro = () => {
+      if (!intro || !stage || !core || !eyebrow || !sub || !rings || !cue) return;
+      if (reduced) return;
+      const r = intro.getBoundingClientRect();
+      const total = intro.offsetHeight - window.innerHeight;
+      const p = total > 0 ? clamp(-r.top / total) : 1;
+      const melt = ease(seg(p, 0.72, 0.98));
+      const bg = [lerp(11, 248, melt), lerp(18, 250, melt), lerp(32, 252, melt)];
+      stage.style.background = `rgb(${bg.map(Math.round).join(",")})`;
+      stage.style.setProperty("--snx-grid-o", String(1 - melt));
+      const eo = ease(seg(p, 0.03, 0.14));
+      eyebrow.style.opacity = String(eo * (1 - melt));
+      eyebrow.style.transform = `translateY(${16 * (1 - eo)}px)`;
+      letters.forEach((el, i) => {
+        const t = ease(seg(p, 0.06 + i * 0.018, 0.24 + i * 0.018));
+        el.style.opacity = String(t);
+        el.style.transform = `translateY(${70 * (1 - t)}px) rotate(${4 * (1 - t)}deg)`;
+      });
+      const so = ease(seg(p, 0.3, 0.42));
+      sub.style.opacity = String(so * (1 - melt));
+      sub.style.transform = `translateY(${22 * (1 - so)}px)`;
+      const ro = ease(seg(p, 0.34, 0.58));
+      rings.style.opacity = String(ro * 0.9 * (1 - melt));
+      rings.style.transform = `scale(${0.72 + 0.28 * ro}) rotate(${p * 38}deg)`;
+      floatCards.forEach((el, i) => {
+        const t = ease(seg(p, 0.38 + i * 0.045, 0.62 + i * 0.045));
+        const f = from[i] ?? [0, 0, 0];
+        el.style.opacity = String(t * (1 - melt * 0.92));
+        el.style.transform = `translate(${f[0] * (1 - t) + (i % 2 ? -1 : 1) * melt * 70}px,${f[1] * (1 - t) - melt * 90}px) rotate(${f[2] * (1 - t)}deg) scale(${0.86 + 0.14 * t - melt * 0.08})`;
+      });
+      badges.forEach((el, i) => {
+        const t = ease(seg(p, 0.52 + i * 0.05, 0.7 + i * 0.05));
+        el.style.opacity = String(t * (1 - melt));
+        el.style.transform = `translateY(${24 * (1 - t)}px) scale(${0.85 + 0.15 * t})`;
+      });
+      core.style.transform = `translateY(${-melt * 90}px) scale(${1 - melt * 0.16})`;
+      core.style.opacity = String(1 - melt * 0.96);
+      cue.style.opacity = String((1 - seg(p, 0.08, 0.2)) * (1 - melt));
+    };
+
+    // Scroll-linked progress bar + hero panel parallax
+    const prog = q<HTMLElement>(".snx-progress");
+    const panel = q<HTMLElement>(".snx-panel");
+    const hero = q<HTMLElement>(".snx-hero");
+    const onScroll = () => {
+      renderIntro();
+      const h = document.documentElement;
+      if (prog && h.scrollHeight > h.clientHeight) {
+        prog.style.width = `${(h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100}%`;
+      }
+      if (panel && hero && !reduced) {
+        const hy = hero.offsetTop;
+        if (window.scrollY > hy - 900 && window.scrollY < hy + 900) {
+          panel.style.transform = `translateY(${(window.scrollY - hy) * -0.06}px)`;
+        }
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    // Staggered reveal
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          (e.target as HTMLElement).style.transitionDelay = `${(i % 4) * 90}ms`;
+          e.target.classList.add("snx-in");
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12 },
+    );
+    qa(".snx-rv").forEach((el) => io.observe(el));
+    const revealTimer = window.setTimeout(() => {
+      qa<HTMLElement>(".snx-rv").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("snx-in");
+      });
+    }, 1200);
+
+    // Readiness bars animate on scroll into view
+    const rpanel = q<HTMLElement>(".snx-rpanel");
+    const barIo = rpanel
+      ? new IntersectionObserver(
+          (entries, obs) => entries.forEach((e) => {
+            if (e.isIntersecting) {
+              qa<HTMLElement>(".snx-fill").forEach((f, i) => {
+                window.setTimeout(() => { f.style.width = `${Number(f.dataset.w ?? 0) * 2.4}%`; }, i * 140);
+              });
+              obs.disconnect();
+            }
+          }),
+          { threshold: 0.4 },
+        )
+      : null;
+    if (rpanel && barIo) barIo.observe(rpanel);
+
+    // Lightweight canvas network hero (no library)
+    const canvas = q<HTMLCanvasElement>(".snx-net");
+    let raf = 0;
+    let onPointer: ((e: PointerEvent) => void) | null = null;
+    let onCanvasResize: (() => void) | null = null;
+    if (canvas && hero && !reduced) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        let W = 0;
+        let H = 0;
+        let mx = -999;
+        let my = -999;
+        let pts: { x: number; y: number; vx: number; vy: number }[] = [];
+        const size = () => {
+          W = canvas.width = canvas.offsetWidth;
+          H = canvas.height = canvas.offsetHeight;
+          pts = Array.from({ length: Math.min(70, Math.max(10, W / 18)) }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+          }));
+        };
+        size();
+        onCanvasResize = size;
+        window.addEventListener("resize", size);
+        onPointer = (e: PointerEvent) => {
+          const r = canvas.getBoundingClientRect();
+          mx = e.clientX - r.left;
+          my = e.clientY - r.top;
+        };
+        hero.addEventListener("pointermove", onPointer);
+        const tick = () => {
+          ctx.clearRect(0, 0, W, H);
+          for (const p of pts) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            const d = Math.hypot(p.x - mx, p.y - my);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, d < 140 ? 2.6 : 1.6, 0, 7);
+            ctx.fillStyle = d < 140 ? "rgba(14,124,134,.9)" : "rgba(100,116,139,.45)";
+            ctx.fill();
+          }
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const a = pts[i];
+              const b = pts[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 130) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = `rgba(14,124,134,${(1 - d / 130) * 0.22})`;
+                ctx.stroke();
+              }
+            }
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        tick();
+      }
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (onCanvasResize) window.removeEventListener("resize", onCanvasResize);
+      if (hero && onPointer) hero.removeEventListener("pointermove", onPointer);
+      window.clearTimeout(revealTimer);
+      io.disconnect();
+      barIo?.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <div>
-      <header className="max-w-7xl mx-auto flex items-center justify-between px-5 py-5">
-        <Logo />
-        <nav className="hidden md:flex gap-6 text-sm font-semibold text-[#E5E7EB]" aria-label="Landing">
-          <a href="#paths" className="hover:text-[#14A3B0]">Career paths</a>
-          <a href="#features" className="hover:text-[#14A3B0]">Features</a>
-          <a href="#mentor" className="hover:text-[#14A3B0]">AI Mentor</a>
-        </nav>
-        <button className="btn btn-primary btn-sm" onClick={onStart}>{loggedIn ? "Open dashboard" : "Start learning free"}</button>
+    <div className="snx-landing" ref={rootRef}>
+      <div className="snx-progress" aria-hidden />
+
+      <section className="snx-intro" aria-label="SKILLNEXUS AI cover intro">
+        <div className="snx-stage">
+          <div className="snx-rings" aria-hidden />
+          <div className="snx-badge snx-b1">982 SUBTOPICS</div>
+          <div className="snx-badge snx-b2">READINESS SCORE</div>
+          <div className="snx-badge snx-b3">LEARN → BUILD → TEACH</div>
+          {paths.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`snx-float-card snx-fc${i + 1}`}
+              onClick={() => onExplore(p.id)}
+              aria-label={`Explore ${p.panelName}`}
+            >
+              <small>Path {String(i + 1).padStart(2, "0")}</small>
+              <b>{p.name}</b>
+              <i>{p.sub}</i>
+            </button>
+          ))}
+          <div className="snx-intro-core">
+            <div className="snx-intro-eyebrow">Career learning, structured</div>
+            <div className="snx-flex-name" aria-label="SKILLNEXUS AI">
+              {"SKILLNEXUS".split("").map((ch, i) => (
+                <span key={i} aria-hidden>{ch}</span>
+              ))}
+              <span className="snx-ai" aria-hidden>AI</span>
+            </div>
+            <p className="snx-intro-sub">One path. Every topic. Proof you’re ready.</p>
+          </div>
+          <div className="snx-scroll-cue" aria-hidden>Scroll</div>
+        </div>
+      </section>
+
+      <nav className="snx-nav" aria-label="Landing">
+        <div className="snx-wrap snx-navin">
+          <div className="snx-logo">SKILLNEXUS <b>AI</b></div>
+          <div className="snx-links">
+            <a href="#snx-paths">Paths</a>
+            <a href="#snx-system">System</a>
+            <a href="#snx-readiness">Readiness</a>
+          </div>
+          <button type="button" className="snx-btn snx-btn-small" onClick={onStart}>
+            {loggedIn ? "Open dashboard" : "Start learning"} →
+          </button>
+        </div>
+      </nav>
+
+      <header className="snx-hero">
+        <canvas className="snx-net" aria-hidden />
+        <div className="snx-wrap snx-grid12">
+          <div className="snx-eyebrow snx-rv">Career learning, structured</div>
+          <h1 className="snx-h1 snx-rv">One path.<br />Every topic.<br /><em>Proof you’re ready.</em></h1>
+          <aside className="snx-panel snx-rv">
+            <h3>Five career paths</h3>
+            {paths.map((p) => (
+              <button key={p.id} type="button" className="snx-path" onClick={() => onExplore(p.id)}>
+                {p.panelName} <span>Live</span>
+              </button>
+            ))}
+            <div className="snx-ring">
+              <b>982</b>
+              <p>subtopics tracked one by one — progress is derived from real activity, never faked.</p>
+            </div>
+          </aside>
+          <p className="snx-lede snx-rv">
+            SKILLNEXUS AI turns a career goal into a guided system: roadmaps, a subtopic tracker,
+            daily planning, assessments and transparent readiness analytics.
+          </p>
+          <div className="snx-cta snx-rv">
+            <button type="button" className="snx-btn" onClick={onStart}>
+              {loggedIn ? "Open dashboard" : "Choose your path"} →
+            </button>
+            <a className="snx-btn snx-btn-ghost" href="#snx-system">See how it works</a>
+            <span className="snx-note">Free demo · data stays in your browser</span>
+          </div>
+        </div>
       </header>
 
-      <section className="relative max-w-7xl mx-auto px-5 pt-14 pb-20 grid lg:grid-cols-2 gap-12 items-center overflow-hidden">
-        <div className="ghost-word" aria-hidden>NEXUS</div>
-        <div className="fade-up">
-          <span className="eyebrow">01 — AI-powered career learning system</span>
-          <h1 className="text-5xl md:text-7xl font-black leading-[0.98] tracking-tight mt-6 uppercase">
-            Learn every skill your career needs. <span className="accent-word normal-case">Prove it</span> with projects.
-          </h1>
-          <p className="text-[#E5E7EB] text-lg mt-5 max-w-xl">
-            SKILLNEXUS AI turns overwhelming career goals into a guided system: detailed roadmaps,
-            daily plans, an AI mentor, assessments and honest readiness analytics.
-          </p>
-          <div className="flex flex-wrap gap-3 mt-7">
-            <button className="btn btn-primary" onClick={onStart}><PlayCircle size={18} /> {loggedIn ? "Continue learning" : "Create free account"}</button>
-            <a className="btn btn-ghost" href="#paths">Explore career paths</a>
-          </div>
-          <p className="text-xs text-[#9CA3AF] mt-4">MVP runs free: local demo account in your browser, deployable to Vercel + Supabase at ₹0.</p>
+      <div className="snx-stats">
+        <div className="snx-wrap snx-grid12">
+          <div className="snx-stat snx-rv"><b>5</b><p>career paths, Beginner → Industry-ready</p></div>
+          <div className="snx-stat snx-rv"><b>48</b><p>modules across all paths</p></div>
+          <div className="snx-stat snx-rv"><b>199</b><p>topics, broken into subtopics</p></div>
+          <div className="snx-stat snx-rv"><b>982<i>.</i></b><p>subtopics you can track, note and revisit</p></div>
         </div>
-        <div className="glass p-6 floaty" aria-hidden>
-          <div className="flex items-center justify-between">
-            <strong>AI Engineer roadmap</strong><span className="chip">Industry-ready track</span>
-          </div>
-          {["Python Programming", "Machine Learning", "Generative AI", "RAG Engineering", "AI Agents"].map((m, i) => (
-            <div key={m} className="mt-4">
-              <div className="flex justify-between text-sm"><span>{m}</span><span className="text-[#D1D5DB]">{[100, 72, 45, 18, 0][i]}%</span></div>
-              <div className="mt-1"><Bar pct={[100, 72, 45, 18, 0][i]} /></div>
-            </div>
-          ))}
-          <div className="glass p-4 mt-6 flex gap-3">
-            <Bot className="shrink-0 text-[#14A3B0]" />
-            <p className="text-sm text-[#E5E7EB]"><strong className="text-[#FFFFFF]">Nexus Mentor:</strong> “You finished embeddings. Next: chunking strategies — want a 45-minute plan and a practice question?”</p>
-          </div>
-        </div>
-      </section>
+      </div>
 
-      <div className="marquee-strip" aria-hidden><div className="marquee-track">{Array.from({length:2}).map((_,k)=>(<span key={k}>AI ENGINEER <i>✦</i> DATA ANALYST <i>✦</i> SOFTWARE ENGINEER <i>✦</i> PYTHON DEVELOPER <i>✦</i> ML ENGINEER <i>✦</i>&nbsp;</span>))}</div></div>
-      <section id="paths" className="max-w-7xl mx-auto px-5 py-16">
-        <p className="eyebrow">02 — Career paths</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">Five career paths, <span className="accent-word">fully mapped.</span></h2>
-        <p className="text-[#D1D5DB] mt-2">Every path is organised Beginner → Intermediate → Advanced → Industry-ready.</p>
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7">
-          {CAREER_PATHS.map((p, pi) => {
-            const s = pathStats(p);
-            return (
-              <article key={p.id} className="glass card-hover p-6 flex flex-col"><span className="card-num">{String(pi+1).padStart(2,"0")}</span>
-                <span className="chip self-start" style={{ borderColor: p.accent, color: p.accent }}>{p.tagline}</span>
-                <h3 className="text-xl font-extrabold mt-3">{p.name}</h3>
-                <p className="text-sm text-[#D1D5DB] mt-2 flex-1">{p.description}</p>
-                <p className="text-xs text-[#9CA3AF] mt-4">{s.modules} modules · {s.topics} topics · {s.subtopics} subtopics · ~{s.hours} hrs</p>
-                <button className="btn btn-ghost btn-sm mt-4 self-start" onClick={() => onExplore(p.id)}>
-                  Explore {p.name} <ChevronRight size={16} />
-                </button>
+      <section className="snx-section" id="snx-paths">
+        <div className="snx-wrap">
+          <div className="snx-kicker snx-rv">The system</div>
+          <h2 className="snx-h2 snx-rv">Not another tutorial list.<br />A learning operating system.</h2>
+          <p className="snx-sub snx-rv">Scattered videos don’t make you job-ready. Sequence, tracking and evidence do.</p>
+          <div className="snx-grid12 snx-cards">
+            {cards.map((c, i) => (
+              <article key={c.title} className="snx-card snx-rv">
+                <div className="snx-num">{String(i + 1).padStart(2, "0")}</div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
               </article>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="features" className="sand-section"><div className="max-w-7xl mx-auto px-5 py-16">
-        <p className="eyebrow">03 — The system</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">A learning ecosystem, <span className="accent-word">not a course list.</span></h2>
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mt-7">
-          {features.map((f, fi) => (
-            <div key={f.title} className="glass card-hover p-6"><span className="card-num">{String(fi+1).padStart(2,"0")}</span>
-              <div className="text-[#14A3B0]">{f.icon}</div>
-              <h3 className="font-bold mt-3">{f.title}</h3>
-              <p className="text-sm text-[#D1D5DB] mt-1">{f.text}</p>
-            </div>
-          ))}
-        </div>
+      <section className="snx-section snx-dark" id="snx-system">
+        <div className="snx-wrap">
+          <div className="snx-kicker snx-rv">How it works</div>
+          <h2 className="snx-h2 snx-rv">Learn. Build. <em>Teach.</em><br />In that order.</h2>
+          <div className="snx-grid12 snx-steps">
+            {steps.map((s, i) => (
+              <div key={s.title} className="snx-step snx-rv">
+                <b>{i + 1}</b>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="mentor" className="max-w-7xl mx-auto px-5 pb-16 grid lg:grid-cols-2 gap-8 items-center">
-        <div>
-          <p className="eyebrow">04 — AI Mentor</p><h2 className="text-4xl md:text-5xl font-black tracking-tight mt-3">Meet <span className="accent-word">Nexus Mentor.</span></h2>
-          <p className="text-[#E5E7EB] mt-3">
-            It knows your selected career, current topic, completed work and weak areas. Ask for explanations,
-            code examples, hints, quizzes, debugging help, project ideas or a daily plan.
+      <section className="snx-section snx-readiness" id="snx-readiness">
+        <div className="snx-wrap snx-grid12">
+          <div className="snx-rtext">
+            <div className="snx-kicker snx-rv">Career readiness</div>
+            <h2 className="snx-h2 snx-rv">A score you can explain in an interview.</h2>
+            <p className="snx-sub snx-rv">
+              Weighted, transparent, and honest: readiness is evidence of preparation — not a job
+              guarantee. No inflated percentages, no fake analytics.
+            </p>
+          </div>
+          <div className="snx-rpanel snx-rv">
+            {bars.map((b) => (
+              <div key={b.label} className="snx-bar">
+                <label>{b.label} <span>{b.weight}%</span></label>
+                <div className="snx-track"><div className="snx-fill" data-w={b.weight} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="snx-final">
+        <div className="snx-wrap">
+          <div className="snx-kicker snx-rv">Start today</div>
+          <h2 className="snx-h2 snx-rv">Your next topic is<br />already waiting.</h2>
+          <p className="snx-sub snx-rv">
+            Create a free local demo account, choose a path, and track your first subtopic in under a minute.
           </p>
-          <button className="btn btn-primary mt-6" onClick={onStart}><Bot size={18} /> Try the mentor</button>
-        </div>
-        <div className="glass p-6 space-y-3" aria-label="Sample mentor conversation">
-          <p className="text-sm"><span className="chip">Student</span> <span className="text-[#E5E7EB]">I don’t understand Python decorators.</span></p>
-          <p className="text-sm text-[#E5E7EB]"><span className="chip" style={{ color: "#14A3B0", borderColor: "rgba(20,163,176,.55)" }}>Nexus Mentor</span> A decorator wraps a function to add behaviour without changing its code:</p>
-          <pre className="codeblock">{`def log(fn):\n    def wrapper(*args, **kwargs):\n        print("calling", fn.__name__)\n        return fn(*args, **kwargs)\n    return wrapper\n\n@log\ndef greet(name):\n    return f"Hello {name}"`}</pre>
-          <p className="text-sm text-[#D1D5DB]">Practice: write a decorator that times a function. Want a hint first?</p>
+          <button type="button" className="snx-btn snx-rv" onClick={onStart}>
+            {loggedIn ? "Open dashboard" : "Start learning free"} →
+          </button>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-5 pb-16">
-        <h2 className="text-2xl font-extrabold">What students say <span className="chip align-middle">Sample content</span></h2>
-        <div className="grid md:grid-cols-3 gap-5 mt-6">
-          {[
-            ["Sample learner, AI Engineer path", "The subtopic tracker finally showed me exactly what to study next instead of another random tutorial."],
-            ["Sample learner, Data Analyst path", "Quizzes exposed my SQL gaps early, and the readiness score told me what to fix first."],
-            ["Sample learner, Python Developer path", "Projects plus the mentor’s daily plans kept me consistent for weeks."],
-          ].map(([who, quote]) => (
-            <figure key={who} className="glass p-6">
-              <blockquote className="text-[#E5E7EB] text-sm">“{quote}”</blockquote>
-              <figcaption className="text-xs text-[#9CA3AF] mt-3">{who}</figcaption>
-            </figure>
-          ))}
+      <footer className="snx-footer">
+        <div className="snx-wrap snx-foot">
+          <span><b>SKILLNEXUS AI</b> · Built by C. Shiva Theju</span>
+          <span>Free local demo · data stays in your browser · mentor live answers need your own key</span>
         </div>
-      </section>
-
-      <section className="max-w-5xl mx-auto px-5 pb-20 text-center">
-        <div className="sand-panel p-10">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight">Your roadmap is <span className="accent-word">waiting.</span></h2>
-          <p className="text-[#D1D5DB] mt-2">Pick a career, follow the system, build proof of skill.</p>
-          <button className="btn btn-primary mt-6" onClick={onStart}>Start free today</button>
-        </div>
-      </section>
-      <footer className="border-t border-[#F9FAFB]/15 py-8 text-center text-sm text-[#9CA3AF]">
-        <Logo />
-        <p className="mt-3">SKILLNEXUS AI MVP · Built for students, freshers and aspiring technology professionals.</p>
       </footer>
     </div>
   );
